@@ -1,0 +1,27 @@
+FPFO — use your own photos (JPG, PNG, or WEBP)
+
+Put files in this folder with EXACT names so the local preview matches Shopify.
+
+Required filenames
+------------------
+fpfo-hero.jpg       → Homepage hero background (wide photo works best; 1920px+ wide)
+product-01.jpg      → Featured product 1 / sample product main image
+product-02.jpg      → Featured product 2
+product-03.jpg      → Featured product 3
+product-04.jpg      → Featured product 4
+product-05.jpg      → Featured product 5
+
+Product page gallery (sample product.html — extra angles for the same SKU)
+product-01b.jpg
+product-01c.jpg
+  (If you only have one image, copy product-01.jpg to 01b/01c or leave them out;
+   thumbnails may 404 until you add files.)
+
+Shopify (go live)
+-----------------
+1. Online Store → Themes → … → Edit code
+2. Open folder "Assets"
+3. Upload the SAME filenames (fpfo-hero.jpg, product-01.jpg, …)
+4. In Custom Liquid sections, the code uses: {{ 'fpfo-hero.jpg' | asset_url }}
+
+If a file is missing locally, the site still works (hero image hides; product areas show dark placeholders).

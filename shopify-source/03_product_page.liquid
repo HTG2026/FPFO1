@@ -1,0 +1,322 @@
+<!-- ============================================================
+  FPFO SHOPIFY — PRODUCT PAGE REDESIGN
+  WHERE TO PASTE:
+  Shopify Admin → Online Store → Themes → Edit Code
+  → Templates → product.json (or product.liquid)
+  
+  EASIEST METHOD WITHOUT CODING:
+  Themes → Customize → navigate to any product page
+  → for each section, replace with Custom Liquid below
+  ============================================================ -->
+
+{% comment %} Main product section {% endcomment %}
+<div style="background: #080A0C; padding-top: 80px;">
+
+  <!-- Breadcrumb -->
+  <div style="max-width: 1200px; margin: 0 auto; padding: 24px 48px 0;">
+    <div style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: #A5ACAF; text-transform: uppercase;">
+      <a href="/" style="color: #A5ACAF; text-decoration: none;">Home</a>
+      <span style="margin: 0 10px; color: rgba(165,172,175,0.4);">/</span>
+      <a href="/collections/all" style="color: #A5ACAF; text-decoration: none;">Shop</a>
+      <span style="margin: 0 10px; color: rgba(165,172,175,0.4);">/</span>
+      <span style="color: #0085CA;">{{ product.title }}</span>
+    </div>
+  </div>
+
+  <!-- Product layout -->
+  <div style="max-width: 1200px; margin: 0 auto; padding: 48px 48px 100px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;">
+
+    <!-- LEFT: Images -->
+    <div>
+      <!-- Main image -->
+      <div style="
+        background: #0D1117;
+        border: 1px solid rgba(0,133,202,0.22);
+        aspect-ratio: 1; overflow: hidden;
+        margin-bottom: 4px;
+        position: relative;
+      ">
+        {% if product.featured_image %}
+        <img id="fpfo-main-img"
+             src="{{ product.featured_image | img_url: '800x800' }}"
+             alt="{{ product.title }}"
+             style="width: 100%; height: 100%; object-fit: cover;">
+        {% endif %}
+        <!-- Category badge -->
+        <div style="
+          position: absolute; top: 16px; left: 16px;
+          background: #0085CA;
+          font-family: 'DM Mono', monospace;
+          font-size: 9px; letter-spacing: 0.25em;
+          color: #fff; text-transform: uppercase;
+          padding: 4px 12px;
+        ">New Drop</div>
+      </div>
+
+      <!-- Thumbnail row -->
+      {% if product.images.size > 1 %}
+      <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+        {% for image in product.images %}
+        <div style="
+          width: calc(25% - 3px);
+          aspect-ratio: 1;
+          background: #0D1117;
+          border: 1px solid rgba(0,133,202,0.22);
+          overflow: hidden; cursor: pointer;
+          transition: border-color 0.2s;
+        "
+        onmouseover="this.style.borderColor='rgba(0,133,202,0.6)'"
+        onmouseout="this.style.borderColor='rgba(0,133,202,0.22)'"
+        onclick="document.getElementById('fpfo-main-img').src='{{ image | img_url: '800x800' }}'">
+          <img src="{{ image | img_url: '200x200' }}" alt="{{ product.title }}"
+               style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- RIGHT: Product info -->
+    <div style="position: sticky; top: 100px;">
+
+      <!-- Eyebrow -->
+      <div style="
+        font-family: 'DM Mono', monospace;
+        font-size: 10px; letter-spacing: 0.3em;
+        color: #0085CA; text-transform: uppercase;
+        margin-bottom: 16px;
+        display: flex; align-items: center; gap: 12px;
+      ">
+        FPFO Capsule Collection
+        <span style="height: 1px; flex: 1; background: rgba(0,133,202,0.22); display: block;"></span>
+      </div>
+
+      <!-- Title -->
+      <h1 style="
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-size: clamp(36px, 4vw, 56px);
+        text-transform: uppercase;
+        letter-spacing: -0.01em;
+        line-height: 0.92;
+        color: #F5F5F5;
+        margin-bottom: 24px;
+      ">{{ product.title }}</h1>
+
+      <!-- Price -->
+      <div style="
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 800; font-size: 36px;
+        color: #0085CA; letter-spacing: -0.01em;
+        margin-bottom: 32px;
+      ">
+        {{ product.price | money }}
+        {% if product.compare_at_price > product.price %}
+        <span style="
+          font-size: 22px; color: #A5ACAF;
+          text-decoration: line-through;
+          margin-left: 12px;
+        ">{{ product.compare_at_price | money }}</span>
+        {% endif %}
+      </div>
+
+      <!-- Description -->
+      <div style="
+        font-family: 'Barlow', sans-serif;
+        font-size: 15px; font-weight: 300;
+        line-height: 1.75; color: #C0C0C0;
+        margin-bottom: 36px;
+        border-top: 1px solid rgba(0,133,202,0.22);
+        padding-top: 28px;
+      ">
+        {{ product.description }}
+      </div>
+
+      <!-- Add to cart form -->
+      {% form 'product', product %}
+        <!-- Variant selector -->
+        {% unless product.has_only_default_variant %}
+        {% for option in product.options_with_values %}
+        <div style="margin-bottom: 24px;">
+          <div style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px; letter-spacing: 0.25em;
+            color: #A5ACAF; text-transform: uppercase;
+            margin-bottom: 12px;
+          ">{{ option.name }}</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            {% for value in option.values %}
+            <label style="
+              border: 1px solid rgba(0,133,202,0.3);
+              padding: 10px 18px; cursor: pointer;
+              font-family: 'DM Mono', monospace;
+              font-size: 11px; letter-spacing: 0.15em;
+              color: #F5F5F5; text-transform: uppercase;
+              transition: background 0.2s, border-color 0.2s;
+            "
+            onmouseover="this.style.background='rgba(0,133,202,0.15)';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.borderColor='rgba(0,133,202,0.3)'">
+              <input type="radio" name="option-{{ forloop.index }}"
+                     value="{{ value }}"
+                     style="display: none;">
+              {{ value }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <!-- Quantity -->
+        <div style="margin-bottom: 24px;">
+          <div style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px; letter-spacing: 0.25em;
+            color: #A5ACAF; text-transform: uppercase;
+            margin-bottom: 12px;
+          ">Quantity</div>
+          <div style="display: flex; align-items: center; border: 1px solid rgba(0,133,202,0.22); width: fit-content;">
+            <button type="button" style="
+              width: 44px; height: 44px; background: #0D1117;
+              border: none; color: #F5F5F5;
+              font-size: 20px; cursor: pointer;
+              font-family: 'Barlow', sans-serif;
+            "
+            onclick="var q=document.getElementById('fpfo-qty');if(parseInt(q.value)>1)q.value=parseInt(q.value)-1">−</button>
+            <input id="fpfo-qty" type="number" name="quantity" value="1" min="1" style="
+              width: 56px; height: 44px;
+              background: #131820; border: none;
+              color: #F5F5F5; text-align: center;
+              font-family: 'Barlow Condensed', sans-serif;
+              font-size: 18px; font-weight: 700;
+            ">
+            <button type="button" style="
+              width: 44px; height: 44px; background: #0D1117;
+              border: none; color: #F5F5F5;
+              font-size: 20px; cursor: pointer;
+              font-family: 'Barlow', sans-serif;
+            "
+            onclick="var q=document.getElementById('fpfo-qty');q.value=parseInt(q.value)+1">+</button>
+          </div>
+        </div>
+
+        <!-- Add to cart button -->
+        {% if product.available %}
+        <button type="submit" name="add" style="
+          width: 100%; background: #0085CA;
+          color: #fff; border: none;
+          padding: 18px 32px;
+          font-family: 'DM Mono', monospace;
+          font-size: 12px; letter-spacing: 0.25em;
+          text-transform: uppercase; cursor: pointer;
+          transition: background 0.2s;
+          margin-bottom: 12px;
+          display: block;
+        "
+        onmouseover="this.style.background='#006fa8'"
+        onmouseout="this.style.background='#0085CA'">
+          Add to Cart — {{ product.price | money }}
+        </button>
+        {% else %}
+        <div style="
+          width: 100%; background: #131820;
+          border: 1px solid rgba(0,133,202,0.22);
+          color: #A5ACAF; padding: 18px 32px;
+          font-family: 'DM Mono', monospace;
+          font-size: 12px; letter-spacing: 0.25em;
+          text-transform: uppercase; text-align: center;
+          margin-bottom: 12px;
+        ">Sold Out</div>
+        {% endif %}
+
+      {% endform %}
+
+      <!-- Trust signals -->
+      <div style="
+        display: flex; gap: 24px; flex-wrap: wrap;
+        margin-top: 28px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(0,133,202,0.12);
+      ">
+        {% for item in 'Free shipping over $75,Official FPFO merch,Secure checkout' | split: ',' %}
+        <div style="
+          font-family: 'DM Mono', monospace;
+          font-size: 9px; letter-spacing: 0.2em;
+          color: #A5ACAF; text-transform: uppercase;
+          display: flex; align-items: center; gap: 6px;
+        ">
+          <span style="color: #0085CA;">✓</span> {{ item }}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Related products -->
+<section style="background: #0D1117; padding: 80px 48px; border-top: 1px solid rgba(0,133,202,0.22);">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.35em;
+      color: #0085CA; text-transform: uppercase;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 40px;
+    ">More From The Drop <span style="flex:1;height:1px;background:rgba(0,133,202,0.22);display:block;"></span></div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;">
+      {% assign related = collections['all'].products | where: 'handle', '!=' , product.handle %}
+      {% for rp in related limit: 4 %}
+      <a href="{{ rp.url }}" style="text-decoration: none;">
+        <div style="
+          background: #131820;
+          border: 1px solid rgba(0,133,202,0.22);
+          overflow: hidden;
+          transition: border-color 0.3s, transform 0.3s;
+        "
+        onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+        onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'">
+          {% if rp.featured_image %}
+          <div style="aspect-ratio: 1; overflow: hidden; background: #0D1117;">
+            <img src="{{ rp.featured_image | img_url: '400x400' }}" alt="{{ rp.title }}"
+                 style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;"
+                 onmouseover="this.style.transform='scale(1.04)'"
+                 onmouseout="this.style.transform='scale(1)'">
+          </div>
+          {% endif %}
+          <div style="padding: 16px 18px;">
+            <div style="
+              font-family: 'Barlow Condensed', sans-serif;
+              font-weight: 700; font-size: 16px;
+              text-transform: uppercase; color: #F5F5F5;
+              margin-bottom: 6px; line-height: 1.2;
+            ">{{ rp.title }}</div>
+            <div style="
+              font-family: 'Barlow Condensed', sans-serif;
+              font-weight: 700; font-size: 15px;
+              color: #0085CA;
+            ">{{ rp.price | money }}</div>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+@media (max-width: 768px) {
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  div[style*="grid-template-columns: repeat(4"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  div[style*="padding: 48px 48px"] {
+    padding: 40px 24px 80px !important;
+  }
+}
+</style>

@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+.env
+.env.*
+
+# Keep image list; ignore large binaries (add locally, do not commit)
+images/*.jpg
+images/*.jpeg
+images/*.png
+images/*.webp
+!images/PHOTOS.txt

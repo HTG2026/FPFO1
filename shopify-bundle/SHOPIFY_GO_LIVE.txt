@@ -1,0 +1,50 @@
+================================================================================
+CAN THIS GO LIVE ON SHOPIFY?
+================================================================================
+
+Yes — but not by automatic login from this computer. Your store requires YOUR
+Shopify admin login (password + often 2FA). Nobody can publish to your store
+without that access.
+
+What you do:
+  A) Manual (matches the original Claude guide): paste CSS + Liquid + HTML
+     into the theme — see Downloads/files/00_INSTRUCTIONS.txt
+
+  B) Shopify CLI (for developers): after installing CLI and running
+     `shopify auth login`, you can push a full theme folder from your machine.
+
+================================================================================
+USE YOUR PHOTOS (HERO + PRODUCTS)
+================================================================================
+
+1) Export your photos as JPG or WEBP.
+
+2) Name them to match the local preview (see images/PHOTOS.txt):
+     fpfo-hero.jpg
+     product-01.jpg … product-05.jpg
+   Optional product page extras: product-01b.jpg, product-01c.jpg
+
+3) Put copies in this project’s folder:  fpfo-site/images/
+
+4) In Shopify: Online Store → Themes → … → Edit code → Assets → Upload the
+   SAME filenames. Liquid references them as:
+     {{ 'fpfo-hero.jpg' | asset_url }}
+
+5) In your homepage Liquid (section 1 hero), the background line must use:
+     `{{ 'fpfo-hero.jpg' | asset_url }}`
+   If your file in Downloads/files still says IMG_3726.jpg, either rename your
+   photo to IMG_3726.jpg OR change that one line to fpfo-hero.jpg to match
+   what you uploaded.
+
+================================================================================
+QUICK CHECKLIST
+================================================================================
+
+[ ] Upload fpfo-hero.jpg + product-01…05 to Theme → Assets
+[ ] Paste 01_theme_css.css into Custom CSS (or append to theme.css)
+[ ] Add Custom Liquid sections from 02_homepage_sections.liquid (per instructions)
+[ ] Product page: paste 03_product_page.liquid
+[ ] Media Kit page: create Page → show HTML → paste 04_media_kit_page.html
+
+After that, the live store uses your assets and Shopify checkout (not the
+local preview folder).

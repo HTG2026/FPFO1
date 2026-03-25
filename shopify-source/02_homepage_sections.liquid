@@ -1,0 +1,486 @@
+<!-- ============================================================
+  FPFO SHOPIFY — HOMEPAGE REDESIGN
+  WHERE TO PASTE:
+  Shopify Admin → Online Store → Themes → Customize
+  → Add Section → Custom Liquid (for each section below)
+  OR: Edit Code → Templates → index.json / index.liquid
+  
+  EASIEST METHOD: 
+  Customize → click each existing section → replace with 
+  Custom Liquid → paste the relevant block below
+  ============================================================ -->
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 1: HERO
+     Replace your existing banner/slideshow section
+     ══════════════════════════════════════════════════════ -->
+<section class="fpfo-hero" style="
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 80px;
+  position: relative;
+  overflow: hidden;
+  background: #080A0C;
+">
+  <!-- Background image — update src to your hero image -->
+  <div style="
+    position: absolute; inset: 0;
+    background-image: url('{{ 'fpfo-hero.jpg' | asset_url }}');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.25;
+  "></div>
+  <!-- Gradient overlay -->
+  <div style="
+    position: absolute; inset: 0;
+    background: linear-gradient(170deg, rgba(0,133,202,0.12) 0%, rgba(8,10,12,0.8) 50%, #080A0C 100%);
+  "></div>
+
+  <div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 48px;">
+    <p style="
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 0.3em;
+      color: #0085CA; text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    ">
+      <span style="display:block;width:32px;height:1px;background:#0085CA;"></span>
+      The #1 Carolina Panthers Podcast · Season 4
+    </p>
+
+    <h1 style="
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(72px, 12vw, 140px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #F5F5F5;
+      margin: 0 0 8px;
+    ">
+      <span style="color: #0085CA;">For Panthers</span><br>
+      <span>Fans Only</span>
+    </h1>
+
+    <p style="
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px; font-weight: 300;
+      letter-spacing: 0.15em; color: #A5ACAF;
+      text-transform: uppercase;
+      margin: 28px 0 48px;
+    ">Hosted by JJ &amp; Terrence · Every Tuesday 9AM EST</p>
+
+    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+      <a href="/collections/all" style="
+        background: #0085CA; color: #fff;
+        padding: 16px 36px;
+        font-family: 'DM Mono', monospace;
+        font-size: 11px; letter-spacing: 0.2em;
+        text-transform: uppercase; text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      ">Shop The Drop</a>
+      <a href="https://www.youtube.com/@ForPanthersFansOnly" target="_blank" style="
+        background: transparent;
+        border: 1px solid rgba(0,133,202,0.4);
+        color: #F5F5F5;
+        padding: 16px 36px;
+        font-family: 'DM Mono', monospace;
+        font-size: 11px; letter-spacing: 0.2em;
+        text-transform: uppercase; text-decoration: none;
+        transition: background 0.2s, border-color 0.2s;
+        display: inline-block;
+      ">Watch Latest Episode</a>
+    </div>
+  </div>
+
+  <!-- Stats bar -->
+  <div style="position: relative; z-index: 2; max-width: 1200px; margin: 64px auto 0; padding: 0 48px; width: 100%;">
+    <div style="
+      border-top: 1px solid rgba(0,133,202,0.22);
+      border-bottom: 1px solid rgba(0,133,202,0.22);
+      display: grid; grid-template-columns: repeat(3,1fr);
+    ">
+      {% assign stats = '32M+,X Impressions|241K+,YouTube Views / Year|842K+,X Engagements' | split: '|' %}
+      {% for stat in stats %}
+        {% assign parts = stat | split: ',' %}
+        <div style="padding: 28px 40px; {% unless forloop.first %}border-left: 1px solid rgba(0,133,202,0.22);{% endunless %}">
+          <div style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 800; font-size: 44px;
+            line-height: 1; color: #F5F5F5;
+            letter-spacing: -0.02em;
+          ">{{ parts[0] }}</div>
+          <div style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px; letter-spacing: 0.25em;
+            color: #A5ACAF; text-transform: uppercase;
+            margin-top: 8px;
+          ">{{ parts[1] }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 2: FEATURED PRODUCTS / SHOP THE DROP
+     Replace your existing featured collection section
+     ══════════════════════════════════════════════════════ -->
+<section style="background: #080A0C; padding: 100px 48px; max-width: 1200px; margin: 0 auto;">
+  <div style="
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.35em;
+    color: #0085CA; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 48px;
+  ">Shop The Drop <span style="flex:1;height:1px;background:rgba(0,133,202,0.22);display:block;"></span></div>
+
+  <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px;">
+    <h2 style="
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 6vw, 72px);
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      line-height: 0.9;
+      color: #F5F5F5;
+      margin: 0;
+    ">Panthers<br><span style="color: #0085CA;">Capsule</span></h2>
+    <a href="/collections/all" style="
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #A5ACAF;
+      text-decoration: none; border-bottom: 1px solid rgba(0,133,202,0.3);
+      padding-bottom: 2px; transition: color 0.2s;
+    ">View All →</a>
+  </div>
+
+  {% assign featured_collection = collections['all'] %}
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px;">
+    {% for product in featured_collection.products limit: 5 %}
+    <a href="{{ product.url }}" style="text-decoration: none; display: block;">
+      <div style="
+        background: #131820;
+        border: 1px solid rgba(0,133,202,0.22);
+        overflow: hidden;
+        transition: border-color 0.3s, transform 0.3s;
+        position: relative;
+      "
+      onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+      onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'">
+        <!-- Product image -->
+        <div style="aspect-ratio: 1; overflow: hidden; background: #0D1117;">
+          {% if product.featured_image %}
+          <img src="{{ product.featured_image | img_url: '600x600' }}"
+               alt="{{ product.title }}"
+               style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;"
+               onmouseover="this.style.transform='scale(1.04)'"
+               onmouseout="this.style.transform='scale(1)'">
+          {% endif %}
+        </div>
+        <!-- Product info -->
+        <div style="padding: 20px 24px 24px;">
+          <div style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700; font-size: 18px;
+            text-transform: uppercase; letter-spacing: 0.04em;
+            color: #F5F5F5; margin-bottom: 8px; line-height: 1.2;
+          ">{{ product.title }}</div>
+          <div style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700; font-size: 16px;
+            color: #0085CA; letter-spacing: 0.02em;
+          ">{{ product.price | money }}</div>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 3: ABOUT / SHOW DESCRIPTION
+     Replace your existing text/about section
+     ══════════════════════════════════════════════════════ -->
+<section style="background: #0D1117; padding: 100px 48px;">
+  <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;">
+    <div>
+      <div style="
+        font-family: 'DM Mono', monospace;
+        font-size: 10px; letter-spacing: 0.35em;
+        color: #0085CA; text-transform: uppercase;
+        display: flex; align-items: center; gap: 12px;
+        margin-bottom: 32px;
+      ">About The Show <span style="flex:1;height:1px;background:rgba(0,133,202,0.22);display:block;"></span></div>
+
+      <h2 style="
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 900;
+        font-size: clamp(40px, 5vw, 64px);
+        text-transform: uppercase;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+        color: #F5F5F5;
+        margin-bottom: 32px;
+      ">Built for<br><span style="color: #0085CA;">Panthers Nation</span></h2>
+
+      <p style="
+        font-family: 'Barlow', sans-serif;
+        font-size: 16px; font-weight: 300;
+        line-height: 1.75; color: #D0D0D0;
+        margin-bottom: 24px;
+      ">
+        <strong style="color: #0085CA; font-weight: 600;">For Panthers Fans Only</strong> is a weekly video podcast delivering uncensored opinions, passionate debates, and in-depth analysis of the Carolina Panthers and the NFC South.
+      </p>
+      <p style="
+        font-family: 'Barlow', sans-serif;
+        font-size: 16px; font-weight: 300;
+        line-height: 1.75; color: #D0D0D0;
+        margin-bottom: 40px;
+      ">
+        We don't do fluff. Real talk, real insight, real passion — every Tuesday at 9AM EST on YouTube, Spotify, and Apple Podcasts.
+      </p>
+
+      <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="https://www.youtube.com/@ForPanthersFansOnly" target="_blank" style="
+          background: #0085CA; color: #fff;
+          padding: 14px 28px;
+          font-family: 'DM Mono', monospace;
+          font-size: 10px; letter-spacing: 0.2em;
+          text-transform: uppercase; text-decoration: none;
+        ">Watch on YouTube</a>
+        <a href="/pages/media-kit" style="
+          border: 1px solid rgba(0,133,202,0.4);
+          color: #F5F5F5;
+          padding: 14px 28px;
+          font-family: 'DM Mono', monospace;
+          font-size: 10px; letter-spacing: 0.2em;
+          text-transform: uppercase; text-decoration: none;
+        ">Media Kit</a>
+      </div>
+    </div>
+
+    <!-- Platform stats -->
+    <div style="display: flex; flex-direction: column; gap: 1px;">
+      {% assign platforms = 'YouTube,2,540 Subscribers · 241K+ Views/Year|X (Twitter),32M+ Impressions · 842K+ Engagements|Spotify,8,235 All-Time Streams|Instagram,1,108 Followers · 31K+ Views/90 Days|Apple Podcasts,★★★★★ 5.0 Rating' | split: '|' %}
+      {% for platform in platforms %}
+        {% assign parts = platform | split: ',' %}
+        <div style="
+          background: #131820;
+          border: 1px solid rgba(0,133,202,0.22);
+          padding: 20px 24px;
+          display: flex; justify-content: space-between; align-items: center;
+          transition: background 0.2s;
+        "
+        onmouseover="this.style.background='#161e28'"
+        onmouseout="this.style.background='#131820'">
+          <span style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700; font-size: 16px;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            color: #F5F5F5;
+          ">{{ parts[0] }}</span>
+          <span style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px; color: #0085CA;
+            letter-spacing: 0.1em;
+          ">{{ parts[1] }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 4: LATEST EPISODES (YouTube RSS Feed)
+     Add as a new Custom Liquid section
+     ══════════════════════════════════════════════════════ -->
+<section style="background: #080A0C; padding: 100px 48px;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.35em;
+      color: #0085CA; text-transform: uppercase;
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 48px;
+    ">Latest Episodes <span style="flex:1;height:1px;background:rgba(0,133,202,0.22);display:block;"></span></div>
+
+    <h2 style="
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(40px, 5vw, 64px);
+      text-transform: uppercase; line-height: 0.9;
+      letter-spacing: -0.01em; color: #F5F5F5;
+      margin-bottom: 48px;
+    ">Fresh Drops<br><span style="color: #0085CA;">Every Tuesday</span></h2>
+
+    <div id="fpfo-episodes" style="
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 48px;
+    ">
+      <!-- Loading placeholder -->
+      {% for i in (1..3) %}
+      <div class="fpfo-ep-placeholder" style="
+        background: #131820;
+        border: 1px solid rgba(0,133,202,0.22);
+        aspect-ratio: 16/12;
+        display: flex; align-items: center; justify-content: center;
+      ">
+        <div style="
+          width: 32px; height: 32px;
+          border: 2px solid rgba(0,133,202,0.22);
+          border-top-color: #0085CA;
+          border-radius: 50%;
+          animation: fpfo-spin 0.8s linear infinite;
+        "></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div style="text-align: center;">
+      <a href="https://www.youtube.com/@ForPanthersFansOnly" target="_blank" style="
+        display: inline-flex; align-items: center; gap: 10px;
+        background: #0085CA; color: #fff;
+        padding: 16px 32px;
+        font-family: 'DM Mono', monospace;
+        font-size: 11px; letter-spacing: 0.2em;
+        text-transform: uppercase; text-decoration: none;
+        transition: background 0.2s;
+      ">
+        <svg width="16" height="12" viewBox="0 0 24 17" fill="white"><path d="M23.5 2.7s-.3-2-1.2-2.9C21.2-.4 19.9-.4 19.3-.3 16.1-.1 12 0 12 0s-4.1-.1-7.3.3c-.6.1-1.9.1-3 1.3C.8.5.5 2.7.5 2.7S.2 5 .2 7.3v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.9c1.1 1.2 2.6 1.1 3.3 1.2C7.2 18.3 12 18.3 12 18.3s4.6 0 7.3-.3c.6-.1 1.9-.1 3-1.3.9-.9 1.2-2.9 1.2-2.9s.3-2.3.3-4.6V7.3C23.8 5 23.5 2.7 23.5 2.7zM9.7 12V5l8 3.6L9.7 12z"/></svg>
+        See All Episodes
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes fpfo-spin { to { transform: rotate(360deg); } }
+@media (max-width: 768px) {
+  #fpfo-episodes { grid-template-columns: 1fr !important; }
+}
+</style>
+
+<script>
+(function() {
+  var YT_HANDLE = 'ForPanthersFansOnly';
+  var rssUrl = 'https://www.youtube.com/feeds/videos.xml?user=' + YT_HANDLE;
+  var proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(rssUrl);
+
+  fetch(proxyUrl)
+    .then(function(r) { return r.json(); })
+    .then(function(json) {
+      var parser = new DOMParser();
+      var xml = parser.parseFromString(json.contents, 'text/xml');
+      var entries = xml.querySelectorAll('entry');
+      var container = document.getElementById('fpfo-episodes');
+      if (!entries.length || !container) return;
+
+      var html = '';
+      Array.from(entries).slice(0, 6).forEach(function(e) {
+        var id = e.querySelector('videoId') ? e.querySelector('videoId').textContent : '';
+        var title = e.querySelector('title') ? e.querySelector('title').textContent : 'Episode';
+        var pub = e.querySelector('published') ? e.querySelector('published').textContent : '';
+        var date = pub ? new Date(pub).toLocaleDateString('en-US', {year:'numeric',month:'short',day:'numeric'}) : '';
+        var thumb = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+        var url = 'https://www.youtube.com/watch?v=' + id;
+
+        html += '<a href="' + url + '" target="_blank" style="text-decoration:none;display:block;">';
+        html += '<div style="background:#131820;border:1px solid rgba(0,133,202,0.22);overflow:hidden;transition:border-color 0.3s,transform 0.3s;" onmouseover="this.style.borderColor=\'rgba(0,133,202,0.5)\';this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.borderColor=\'rgba(0,133,202,0.22)\';this.style.transform=\'translateY(0)\'">';
+        html += '<div style="position:relative;width:100%;padding-top:56.25%;background:#0D1117;overflow:hidden;">';
+        html += '<img src="' + thumb + '" alt="' + title + '" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'">';
+        html += '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">';
+        html += '<div style="width:44px;height:44px;background:rgba(0,133,202,0.8);border-radius:50%;display:flex;align-items:center;justify-content:center;">';
+        html += '<svg width="14" height="16" viewBox="0 0 14 16" fill="white"><path d="M0 0 L14 8 L0 16 Z"/></svg>';
+        html += '</div></div></div>';
+        html += '<div style="padding:18px 20px;">';
+        html += '<div style="font-family:DM Mono,monospace;font-size:9px;letter-spacing:0.25em;color:#A5ACAF;text-transform:uppercase;margin-bottom:6px;">' + date + '</div>';
+        html += '<div style="font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;color:#F5F5F5;line-height:1.2;">' + title + '</div>';
+        html += '</div></div></a>';
+      });
+
+      container.innerHTML = html;
+    })
+    .catch(function() {
+      // silently fail — YouTube button still visible
+    });
+})();
+</script>
+
+
+<!-- ══════════════════════════════════════════════════════
+     SECTION 5: SOCIAL / STAY CONNECTED
+     Replace existing newsletter/social section
+     ══════════════════════════════════════════════════════ -->
+<section style="background: #0D1117; border-top: 1px solid rgba(0,133,202,0.22); padding: 80px 48px;">
+  <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+    <div style="
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 0.35em;
+      color: #0085CA; text-transform: uppercase;
+      margin-bottom: 20px;
+    ">Stay Connected</div>
+
+    <h2 style="
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900; font-size: clamp(36px, 5vw, 60px);
+      text-transform: uppercase; line-height: 0.9;
+      color: #F5F5F5; margin-bottom: 48px;
+    ">Follow The <span style="color: #0085CA;">Conversation</span></h2>
+
+    <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 48px;">
+      {% assign socials = 'X (Twitter),http://x.com/FPFO_Podcast|YouTube,https://www.youtube.com/@ForPanthersFansOnly|Instagram,https://www.instagram.com/forpanthersfansonly|TikTok,https://www.tiktok.com/@forpanthersfansonly|Facebook,https://www.facebook.com/profile.php?id=61581579867973' | split: '|' %}
+      {% for social in socials %}
+        {% assign parts = social | split: ',' %}
+        <a href="{{ parts[1] }}" target="_blank" style="
+          border: 1px solid rgba(0,133,202,0.3);
+          color: #A5ACAF;
+          padding: 12px 24px;
+          font-family: 'DM Mono', monospace;
+          font-size: 10px; letter-spacing: 0.2em;
+          text-transform: uppercase; text-decoration: none;
+          transition: background 0.2s, color 0.2s, border-color 0.2s;
+        "
+        onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+        onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'">
+          {{ parts[0] }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <!-- Email signup -->
+    {% form 'customer' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div style="display: flex; max-width: 480px; margin: 0 auto; gap: 0;">
+        <input type="email" name="contact[email]"
+          placeholder="YOUR EMAIL"
+          style="
+            flex: 1; background: #131820;
+            border: 1px solid rgba(0,133,202,0.22);
+            border-right: none;
+            color: #F5F5F5; padding: 14px 20px;
+            font-family: 'DM Mono', monospace;
+            font-size: 11px; letter-spacing: 0.15em;
+            outline: none;
+          ">
+        <button type="submit" style="
+          background: #0085CA; color: #fff;
+          border: none; padding: 14px 24px;
+          font-family: 'DM Mono', monospace;
+          font-size: 10px; letter-spacing: 0.2em;
+          text-transform: uppercase; cursor: pointer;
+          transition: background 0.2s;
+          white-space: nowrap;
+        ">Subscribe</button>
+      </div>
+    {% endform %}
+  </div>
+</section>

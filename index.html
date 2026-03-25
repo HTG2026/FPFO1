@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For Panthers Fans Only — Local Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/theme.css" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+      .fpfo-about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .fpfo-about-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="fpfo-site-header">
+      <a class="fpfo-site-brand" href="index.html">For <span>Panthers</span> Fans Only</a>
+      <nav class="fpfo-site-nav" aria-label="Preview navigation">
+        <a href="index.html">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="product.html">Sample product</a>
+        <a href="media-kit.html">Media kit</a>
+      </nav>
+      <p class="fpfo-preview-note">
+        Static preview of Claude’s Shopify assets. Real products &amp; checkout live on your store.
+      </p>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section
+      class="fpfo-hero"
+      style="
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 80px;
+        position: relative;
+        overflow: hidden;
+        background: #080a0c;
+      "
+    >
+      <img
+        src="images/fpfo-hero.jpg"
+        alt=""
+        width="1920"
+        height="1080"
+        style="
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0.28;
+        "
+        onerror="this.style.display='none'"
+      />
+      <div
+        style="
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(170deg, rgba(0, 133, 202, 0.12) 0%, rgba(8, 10, 12, 0.8) 50%, #080a0c 100%);
+        "
+      ></div>
+
+      <div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; padding: 0 48px">
+        <p
+          style="
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            color: #0085ca;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+          "
+        >
+          <span style="display: block; width: 32px; height: 1px; background: #0085ca"></span>
+          The #1 Carolina Panthers Podcast · Season 4
+        </p>
+
+        <h1
+          style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(72px, 12vw, 140px);
+            line-height: 0.88;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            color: #f5f5f5;
+            margin: 0 0 8px;
+          "
+        >
+          <span style="color: #0085ca">For Panthers</span><br />
+          <span>Fans Only</span>
+        </h1>
+
+        <p
+          style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 18px;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: #a5acaf;
+            text-transform: uppercase;
+            margin: 28px 0 48px;
+          "
+        >
+          Hosted by JJ &amp; Terrence · Every Tuesday 9AM EST
+        </p>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap">
+          <a
+            href="#shop"
+            style="
+              background: #0085ca;
+              color: #fff;
+              padding: 16px 36px;
+              font-family: 'DM Mono', monospace;
+              font-size: 11px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+              display: inline-block;
+            "
+            >Shop The Drop</a
+          >
+          <a
+            href="https://www.youtube.com/@ForPanthersFansOnly"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              background: transparent;
+              border: 1px solid rgba(0, 133, 202, 0.4);
+              color: #f5f5f5;
+              padding: 16px 36px;
+              font-family: 'DM Mono', monospace;
+              font-size: 11px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+              display: inline-block;
+            "
+            >Watch Latest Episode</a
+          >
+        </div>
+      </div>
+
+      <div style="position: relative; z-index: 2; max-width: 1200px; margin: 64px auto 0; padding: 0 48px; width: 100%">
+        <div
+          style="
+            border-top: 1px solid rgba(0, 133, 202, 0.22);
+            border-bottom: 1px solid rgba(0, 133, 202, 0.22);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+          "
+        >
+          <div style="padding: 28px 40px">
+            <div
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 800;
+                font-size: 44px;
+                line-height: 1;
+                color: #f5f5f5;
+                letter-spacing: -0.02em;
+              "
+            >
+              32M+
+            </div>
+            <div
+              style="
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: 0.25em;
+                color: #a5acaf;
+                text-transform: uppercase;
+                margin-top: 8px;
+              "
+            >
+              X Impressions
+            </div>
+          </div>
+          <div style="padding: 28px 40px; border-left: 1px solid rgba(0, 133, 202, 0.22)">
+            <div
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 800;
+                font-size: 44px;
+                line-height: 1;
+                color: #f5f5f5;
+                letter-spacing: -0.02em;
+              "
+            >
+              241K+
+            </div>
+            <div
+              style="
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: 0.25em;
+                color: #a5acaf;
+                text-transform: uppercase;
+                margin-top: 8px;
+              "
+            >
+              YouTube Views / Year
+            </div>
+          </div>
+          <div style="padding: 28px 40px; border-left: 1px solid rgba(0, 133, 202, 0.22)">
+            <div
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 800;
+                font-size: 44px;
+                line-height: 1;
+                color: #f5f5f5;
+                letter-spacing: -0.02em;
+              "
+            >
+              842K+
+            </div>
+            <div
+              style="
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: 0.25em;
+                color: #a5acaf;
+                text-transform: uppercase;
+                margin-top: 8px;
+              "
+            >
+              X Engagements
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRODUCTS -->
+    <section id="shop" style="background: #080a0c; padding: 100px 48px; max-width: 1200px; margin: 0 auto">
+      <div
+        style="
+          font-family: 'DM Mono', monospace;
+          font-size: 10px;
+          letter-spacing: 0.35em;
+          color: #0085ca;
+          text-transform: uppercase;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 48px;
+        "
+      >
+        Shop The Drop
+        <span style="flex: 1; height: 1px; background: rgba(0, 133, 202, 0.22); display: block"></span>
+      </div>
+
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; flex-wrap: wrap; gap: 20px"
+      >
+        <h2
+          style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(40px, 6vw, 72px);
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            line-height: 0.9;
+            color: #f5f5f5;
+            margin: 0;
+          "
+        >
+          Panthers<br /><span style="color: #0085ca">Capsule</span>
+        </h2>
+        <span
+          style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #a5acaf;
+            border-bottom: 1px solid rgba(0, 133, 202, 0.3);
+            padding-bottom: 2px;
+          "
+          >Preview — link to a real product below</span
+        >
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px">
+        <a href="product.html" style="text-decoration: none; display: block">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              overflow: hidden;
+              transition: border-color 0.3s, transform 0.3s;
+            "
+            onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'"
+          >
+            <div style="aspect-ratio: 1; overflow: hidden; background: #0d1117">
+              <img
+                src="images/product-01.jpg"
+                alt="FPFO Essential Hoodie"
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s"
+                onerror="this.style.display='none'"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+            <div style="padding: 20px 24px 24px">
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  color: #f5f5f5;
+                  margin-bottom: 8px;
+                  line-height: 1.2;
+                "
+              >
+                FPFO Essential Hoodie
+              </div>
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 16px;
+                  color: #0085ca;
+                  letter-spacing: 0.02em;
+                "
+              >
+                $64.00
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" style="text-decoration: none; display: block">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              overflow: hidden;
+              transition: border-color 0.3s, transform 0.3s;
+            "
+            onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'"
+          >
+            <div style="aspect-ratio: 1; overflow: hidden; background: #0d1117">
+              <img
+                src="images/product-02.jpg"
+                alt="FPFO Snapback"
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s"
+                onerror="this.style.display='none'"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+            <div style="padding: 20px 24px 24px">
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  color: #f5f5f5;
+                  margin-bottom: 8px;
+                  line-height: 1.2;
+                "
+              >
+                FPFO Snapback
+              </div>
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 16px;
+                  color: #0085ca;
+                  letter-spacing: 0.02em;
+                "
+              >
+                $32.00
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" style="text-decoration: none; display: block">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              overflow: hidden;
+              transition: border-color 0.3s, transform 0.3s;
+            "
+            onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'"
+          >
+            <div style="aspect-ratio: 1; overflow: hidden; background: #0d1117">
+              <img
+                src="images/product-03.jpg"
+                alt="FPFO Performance Tee"
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s"
+                onerror="this.style.display='none'"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+            <div style="padding: 20px 24px 24px">
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  color: #f5f5f5;
+                  margin-bottom: 8px;
+                  line-height: 1.2;
+                "
+              >
+                FPFO Performance Tee
+              </div>
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 16px;
+                  color: #0085ca;
+                  letter-spacing: 0.02em;
+                "
+              >
+                $28.00
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" style="text-decoration: none; display: block">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              overflow: hidden;
+              transition: border-color 0.3s, transform 0.3s;
+            "
+            onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'"
+          >
+            <div style="aspect-ratio: 1; overflow: hidden; background: #0d1117">
+              <img
+                src="images/product-04.jpg"
+                alt="FPFO Crew"
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s"
+                onerror="this.style.display='none'"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+            <div style="padding: 20px 24px 24px">
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  color: #f5f5f5;
+                  margin-bottom: 8px;
+                  line-height: 1.2;
+                "
+              >
+                FPFO Crew Sweatshirt
+              </div>
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 16px;
+                  color: #0085ca;
+                  letter-spacing: 0.02em;
+                "
+              >
+                $48.00
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a href="product.html" style="text-decoration: none; display: block">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              overflow: hidden;
+              transition: border-color 0.3s, transform 0.3s;
+            "
+            onmouseover="this.style.borderColor='rgba(0,133,202,0.5)';this.style.transform='translateY(-4px)'"
+            onmouseout="this.style.borderColor='rgba(0,133,202,0.22)';this.style.transform='translateY(0)'"
+          >
+            <div style="aspect-ratio: 1; overflow: hidden; background: #0d1117">
+              <img
+                src="images/product-05.jpg"
+                alt="FPFO Beanie"
+                style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s"
+                onerror="this.style.display='none'"
+                onmouseover="this.style.transform='scale(1.04)'"
+                onmouseout="this.style.transform='scale(1)'"
+              />
+            </div>
+            <div style="padding: 20px 24px 24px">
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 18px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.04em;
+                  color: #f5f5f5;
+                  margin-bottom: 8px;
+                  line-height: 1.2;
+                "
+              >
+                FPFO Beanie
+              </div>
+              <div
+                style="
+                  font-family: 'Barlow Condensed', sans-serif;
+                  font-weight: 700;
+                  font-size: 16px;
+                  color: #0085ca;
+                  letter-spacing: 0.02em;
+                "
+              >
+                $24.00
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 3: ABOUT -->
+    <section style="background: #0d1117; padding: 100px 48px">
+      <div class="fpfo-about-grid" style="max-width: 1200px; margin: 0 auto">
+        <div>
+          <div
+            style="
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.35em;
+              color: #0085ca;
+              text-transform: uppercase;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 32px;
+            "
+          >
+            About The Show
+            <span style="flex: 1; height: 1px; background: rgba(0, 133, 202, 0.22); display: block"></span>
+          </div>
+
+          <h2
+            style="
+              font-family: 'Barlow Condensed', sans-serif;
+              font-weight: 900;
+              font-size: clamp(40px, 5vw, 64px);
+              text-transform: uppercase;
+              line-height: 0.9;
+              letter-spacing: -0.01em;
+              color: #f5f5f5;
+              margin-bottom: 32px;
+            "
+          >
+            Built for<br /><span style="color: #0085ca">Panthers Nation</span>
+          </h2>
+
+          <p
+            style="
+              font-family: 'Barlow', sans-serif;
+              font-size: 16px;
+              font-weight: 300;
+              line-height: 1.75;
+              color: #d0d0d0;
+              margin-bottom: 24px;
+            "
+          >
+            <strong style="color: #0085ca; font-weight: 600">For Panthers Fans Only</strong> is a weekly video podcast delivering uncensored opinions, passionate debates, and in-depth analysis of the Carolina Panthers and the NFC South.
+          </p>
+          <p
+            style="
+              font-family: 'Barlow', sans-serif;
+              font-size: 16px;
+              font-weight: 300;
+              line-height: 1.75;
+              color: #d0d0d0;
+              margin-bottom: 40px;
+            "
+          >
+            We don't do fluff. Real talk, real insight, real passion — every Tuesday at 9AM EST on YouTube, Spotify, and Apple Podcasts.
+          </p>
+
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <a
+              href="https://www.youtube.com/@ForPanthersFansOnly"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="
+                background: #0085ca;
+                color: #fff;
+                padding: 14px 28px;
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                text-decoration: none;
+              "
+              >Watch on YouTube</a
+            >
+            <a
+              href="media-kit.html"
+              style="
+                border: 1px solid rgba(0, 133, 202, 0.4);
+                color: #f5f5f5;
+                padding: 14px 28px;
+                font-family: 'DM Mono', monospace;
+                font-size: 10px;
+                letter-spacing: 0.2em;
+                text-transform: uppercase;
+                text-decoration: none;
+              "
+              >Media Kit</a
+            >
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1px">
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              padding: 20px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+            onmouseover="this.style.background='#161e28'"
+            onmouseout="this.style.background='#131820'"
+          >
+            <span
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #f5f5f5;
+              "
+              >YouTube</span
+            >
+            <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: #0085ca; letter-spacing: 0.1em; text-align: right"
+              >2,540 subscribers · 241K+ views/yr</span
+            >
+          </div>
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              padding: 20px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+            onmouseover="this.style.background='#161e28'"
+            onmouseout="this.style.background='#131820'"
+          >
+            <span
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #f5f5f5;
+              "
+              >X (Twitter)</span
+            >
+            <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: #0085ca; letter-spacing: 0.1em; text-align: right"
+              >32M+ impressions · 842K+ engagements</span
+            >
+          </div>
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              padding: 20px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+            onmouseover="this.style.background='#161e28'"
+            onmouseout="this.style.background='#131820'"
+          >
+            <span
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #f5f5f5;
+              "
+              >Spotify</span
+            >
+            <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: #0085ca; letter-spacing: 0.1em">8,235 all-time streams</span>
+          </div>
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              padding: 20px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+            onmouseover="this.style.background='#161e28'"
+            onmouseout="this.style.background='#131820'"
+          >
+            <span
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #f5f5f5;
+              "
+              >Instagram</span
+            >
+            <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: #0085ca; letter-spacing: 0.1em; text-align: right"
+              >1,108 followers · 31K+ views / 90 days</span
+            >
+          </div>
+          <div
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              padding: 20px 24px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            "
+            onmouseover="this.style.background='#161e28'"
+            onmouseout="this.style.background='#131820'"
+          >
+            <span
+              style="
+                font-family: 'Barlow Condensed', sans-serif;
+                font-weight: 700;
+                font-size: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #f5f5f5;
+              "
+              >Apple Podcasts</span
+            >
+            <span style="font-family: 'DM Mono', monospace; font-size: 10px; color: #0085ca; letter-spacing: 0.1em">★★★★★ 5.0 rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EPISODES -->
+    <section style="background: #080a0c; padding: 100px 48px">
+      <div style="max-width: 1200px; margin: 0 auto">
+        <div
+          style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            color: #0085ca;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+          "
+        >
+          Latest Episodes
+          <span style="flex: 1; height: 1px; background: rgba(0, 133, 202, 0.22); display: block"></span>
+        </div>
+
+        <h2
+          style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(40px, 5vw, 64px);
+            text-transform: uppercase;
+            line-height: 0.9;
+            letter-spacing: -0.01em;
+            color: #f5f5f5;
+            margin-bottom: 48px;
+          "
+        >
+          Fresh Drops<br /><span style="color: #0085ca">Every Tuesday</span>
+        </h2>
+
+        <div
+          id="fpfo-episodes"
+          style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 48px"
+        >
+          <div
+            class="fpfo-ep-placeholder"
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              aspect-ratio: 16/12;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div
+              style="
+                width: 32px;
+                height: 32px;
+                border: 2px solid rgba(0, 133, 202, 0.22);
+                border-top-color: #0085ca;
+                border-radius: 50%;
+                animation: fpfo-spin 0.8s linear infinite;
+              "
+            ></div>
+          </div>
+          <div
+            class="fpfo-ep-placeholder"
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              aspect-ratio: 16/12;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div
+              style="
+                width: 32px;
+                height: 32px;
+                border: 2px solid rgba(0, 133, 202, 0.22);
+                border-top-color: #0085ca;
+                border-radius: 50%;
+                animation: fpfo-spin 0.8s linear infinite;
+              "
+            ></div>
+          </div>
+          <div
+            class="fpfo-ep-placeholder"
+            style="
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              aspect-ratio: 16/12;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <div
+              style="
+                width: 32px;
+                height: 32px;
+                border: 2px solid rgba(0, 133, 202, 0.22);
+                border-top-color: #0085ca;
+                border-radius: 50%;
+                animation: fpfo-spin 0.8s linear infinite;
+              "
+            ></div>
+          </div>
+        </div>
+
+        <div style="text-align: center">
+          <a
+            href="https://www.youtube.com/@ForPanthersFansOnly"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              background: #0085ca;
+              color: #fff;
+              padding: 16px 32px;
+              font-family: 'DM Mono', monospace;
+              font-size: 11px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+          >
+            <svg width="16" height="12" viewBox="0 0 24 17" fill="white" aria-hidden="true">
+              <path
+                d="M23.5 2.7s-.3-2-1.2-2.9C21.2-.4 19.9-.4 19.3-.3 16.1-.1 12 0 12 0s-4.1-.1-7.3.3c-.6.1-1.9.1-3 1.3C.8.5.5 2.7.5 2.7S.2 5 .2 7.3v2.1c0 2.3.3 4.6.3 4.6s.3 2 1.2 2.9c1.1 1.2 2.6 1.1 3.3 1.2C7.2 18.3 12 18.3 12 18.3s4.6 0 7.3-.3c.6-.1 1.9-.1 3-1.3.9-.9 1.2-2.9 1.2-2.9s.3-2.3.3-4.6V7.3C23.8 5 23.5 2.7 23.5 2.7zM9.7 12V5l8 3.6L9.7 12z"
+              />
+            </svg>
+            See All Episodes
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      @keyframes fpfo-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (max-width: 768px) {
+        #fpfo-episodes {
+          grid-template-columns: 1fr !important;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        var YT_HANDLE = "ForPanthersFansOnly";
+        var rssUrl = "https://www.youtube.com/feeds/videos.xml?user=" + YT_HANDLE;
+        var proxyUrl = "https://api.allorigins.win/get?url=" + encodeURIComponent(rssUrl);
+
+        fetch(proxyUrl)
+          .then(function (r) {
+            return r.json();
+          })
+          .then(function (json) {
+            var parser = new DOMParser();
+            var xml = parser.parseFromString(json.contents, "text/xml");
+            var entries = xml.querySelectorAll("entry");
+            var container = document.getElementById("fpfo-episodes");
+            if (!entries.length || !container) return;
+
+            var html = "";
+            Array.from(entries)
+              .slice(0, 6)
+              .forEach(function (e) {
+                var id = e.querySelector("videoId") ? e.querySelector("videoId").textContent : "";
+                var title = e.querySelector("title") ? e.querySelector("title").textContent : "Episode";
+                var pub = e.querySelector("published") ? e.querySelector("published").textContent : "";
+                var date = pub
+                  ? new Date(pub).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })
+                  : "";
+                var thumb = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+                var url = "https://www.youtube.com/watch?v=" + id;
+
+                html += '<a href="' + url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:block;">';
+                html +=
+                  '<div style="background:#131820;border:1px solid rgba(0,133,202,0.22);overflow:hidden;transition:border-color 0.3s,transform 0.3s;" onmouseover="this.style.borderColor=\'rgba(0,133,202,0.5)\';this.style.transform=\'translateY(-4px)\'" onmouseout="this.style.borderColor=\'rgba(0,133,202,0.22)\';this.style.transform=\'translateY(0)\'">';
+                html += '<div style="position:relative;width:100%;padding-top:56.25%;background:#0D1117;overflow:hidden;">';
+                html +=
+                  '<img src="' +
+                  thumb +
+                  '" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display=\'none\'">';
+                html += '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;">';
+                html +=
+                  '<div style="width:44px;height:44px;background:rgba(0,133,202,0.8);border-radius:50%;display:flex;align-items:center;justify-content:center;">';
+                html +=
+                  '<svg width="14" height="16" viewBox="0 0 14 16" fill="white" aria-hidden="true"><path d="M0 0 L14 8 L0 16 Z"/></svg>';
+                html += "</div></div></div>";
+                html += '<div style="padding:18px 20px;">';
+                html +=
+                  '<div style="font-family:DM Mono,monospace;font-size:9px;letter-spacing:0.25em;color:#A5ACAF;text-transform:uppercase;margin-bottom:6px;">' +
+                  date +
+                  "</div>";
+                html +=
+                  '<div style="font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;color:#F5F5F5;line-height:1.2;">' +
+                  title +
+                  "</div>";
+                html += "</div></div></a>";
+              });
+
+            container.innerHTML = html;
+          })
+          .catch(function () {});
+      })();
+    </script>
+
+    <!-- SECTION 5: SOCIAL -->
+    <section style="background: #0d1117; border-top: 1px solid rgba(0, 133, 202, 0.22); padding: 80px 48px">
+      <div style="max-width: 1200px; margin: 0 auto; text-align: center">
+        <div
+          style="
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.35em;
+            color: #0085ca;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+          "
+        >
+          Stay Connected
+        </div>
+
+        <h2
+          style="
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 900;
+            font-size: clamp(36px, 5vw, 60px);
+            text-transform: uppercase;
+            line-height: 0.9;
+            color: #f5f5f5;
+            margin-bottom: 48px;
+          "
+        >
+          Follow The <span style="color: #0085ca">Conversation</span>
+        </h2>
+
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 48px">
+          <a
+            href="https://x.com/FPFO_Podcast"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              border: 1px solid rgba(0, 133, 202, 0.3);
+              color: #a5acaf;
+              padding: 12px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+            onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'"
+            >X (Twitter)</a
+          >
+          <a
+            href="https://www.youtube.com/@ForPanthersFansOnly"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              border: 1px solid rgba(0, 133, 202, 0.3);
+              color: #a5acaf;
+              padding: 12px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+            onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'"
+            >YouTube</a
+          >
+          <a
+            href="https://www.instagram.com/forpanthersfansonly"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              border: 1px solid rgba(0, 133, 202, 0.3);
+              color: #a5acaf;
+              padding: 12px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+            onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'"
+            >Instagram</a
+          >
+          <a
+            href="https://www.tiktok.com/@forpanthersfansonly"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              border: 1px solid rgba(0, 133, 202, 0.3);
+              color: #a5acaf;
+              padding: 12px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+            onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'"
+            >TikTok</a
+          >
+          <a
+            href="https://www.facebook.com/profile.php?id=61581579867973"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="
+              border: 1px solid rgba(0, 133, 202, 0.3);
+              color: #a5acaf;
+              padding: 12px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              text-decoration: none;
+            "
+            onmouseover="this.style.background='#0085CA';this.style.color='#fff';this.style.borderColor='#0085CA'"
+            onmouseout="this.style.background='transparent';this.style.color='#A5ACAF';this.style.borderColor='rgba(0,133,202,0.3)'"
+            >Facebook</a
+          >
+        </div>
+
+        <form
+          action="#"
+          method="get"
+          style="display: flex; max-width: 480px; margin: 0 auto; gap: 0"
+          onsubmit="event.preventDefault(); alert('On Shopify this form posts to your customer list. Preview only.');"
+        >
+          <label for="fpfo-email" class="visually-hidden">Email</label>
+          <input
+            id="fpfo-email"
+            type="email"
+            name="email"
+            placeholder="YOUR EMAIL"
+            autocomplete="email"
+            style="
+              flex: 1;
+              background: #131820;
+              border: 1px solid rgba(0, 133, 202, 0.22);
+              border-right: none;
+              color: #f5f5f5;
+              padding: 14px 20px;
+              font-family: 'DM Mono', monospace;
+              font-size: 11px;
+              letter-spacing: 0.15em;
+              outline: none;
+            "
+          />
+          <button
+            type="submit"
+            style="
+              background: #0085ca;
+              color: #fff;
+              border: none;
+              padding: 14px 24px;
+              font-family: 'DM Mono', monospace;
+              font-size: 10px;
+              letter-spacing: 0.2em;
+              text-transform: uppercase;
+              cursor: pointer;
+              white-space: nowrap;
+            "
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <footer style="padding: 32px 24px; text-align: center">
+      <p style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: rgba(165, 172, 175, 0.45)">
+        © <span id="y"></span> For Panthers Fans Only · Preview build
+      </p>
+    </footer>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

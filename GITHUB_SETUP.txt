@@ -1,0 +1,52 @@
+Push FPFO site to GitHub — repository: FPFO1 (HTG2026)
+========================================================
+
+Remote: https://github.com/HTG2026/FPFO1  
+Clone URL: https://github.com/HTG2026/FPFO1.git
+
+Why Terminal: Some Cursor/sandbox environments cannot create `.git` here or
+authenticate to GitHub. On your Mac, use **Terminal.app**.
+
+Fastest (one script)
+--------------------
+
+     cd ~/fpfo-site
+     chmod +x push-to-github-FPFO.sh
+     ./push-to-github-FPFO.sh
+
+This sets `origin` to **https://github.com/HTG2026/FPFO1.git**, copies
+`02` / `04` from `~/Downloads/files` when present, commits, and **git push**.
+
+You must be logged in to GitHub (HTTPS credential helper, PAT, or SSH).
+
+Manual commands
+---------------
+
+     cd ~/fpfo-site
+     bash shopify-source/sync-shopify-files.sh   # optional
+     git init -b main
+     git add -A
+     git commit -m "Initial commit: FPFO static preview and Shopify bundle"
+     git remote add origin https://github.com/HTG2026/FPFO1.git
+     git branch -M main
+     git push -u origin main
+
+If `git init` fails with “Operation not permitted”, use Terminal (not a
+sandboxed runner) or grant Full Disk Access to Terminal.
+
+SSH instead of HTTPS
+--------------------
+
+     git remote add origin git@github.com:HTG2026/FPFO1.git
+     git push -u origin main
+
+Large images
+------------
+
+`.gitignore` skips common binaries under `images/`; see `images/PHOTOS.txt`.
+
+Shopify
+-------
+
+Static preview + paste-in assets: `shopify-source/00_INSTRUCTIONS.txt`,
+`shopify-bundle/SHOPIFY_GO_LIVE.txt`.

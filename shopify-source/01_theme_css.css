@@ -1,0 +1,385 @@
+/* ============================================================
+   FPFO SHOPIFY THEME — Global CSS Override
+   WHERE TO PASTE: Shopify Admin → Online Store → Themes
+   → Edit Code → Assets → theme.css (add at very bottom)
+   OR: Online Store → Themes → Customize → Custom CSS
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --fpfo-blue: #0085CA;
+  --fpfo-blue-bright: #00AAFF;
+  --fpfo-blue-dim: #004d7a;
+  --fpfo-silver: #A5ACAF;
+  --fpfo-white: #F5F5F5;
+  --fpfo-black: #080A0C;
+  --fpfo-panel: #0D1117;
+  --fpfo-panel2: #131820;
+  --fpfo-border: rgba(0,133,202,0.22);
+  --fpfo-gold: #C9A84C;
+}
+
+/* ── BASE ── */
+body {
+  background-color: var(--fpfo-black) !important;
+  color: var(--fpfo-white) !important;
+  font-family: 'Barlow', sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER / NAV ── */
+.header,
+header,
+.header-wrapper,
+.shopify-section-header-sticky,
+.shopify-section-header-default {
+  background: rgba(8,10,12,0.95) !important;
+  border-bottom: 1px solid var(--fpfo-border) !important;
+  backdrop-filter: blur(12px);
+}
+
+.header__heading-link,
+.header__menu-item,
+.header a,
+header a,
+.header__icon,
+.header__icon svg {
+  color: var(--fpfo-silver) !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  fill: var(--fpfo-silver) !important;
+  transition: color 0.2s, fill 0.2s !important;
+}
+
+.header__heading-link:hover,
+.header__menu-item:hover,
+.header a:hover {
+  color: var(--fpfo-white) !important;
+}
+
+.header__heading-logo {
+  filter: brightness(1.1);
+}
+
+/* ── HERO BANNER ── */
+.banner,
+.banner__media,
+.slideshow {
+  position: relative;
+}
+
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(8,10,12,0.7) 0%, rgba(8,10,12,0.3) 60%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.banner__content {
+  position: relative;
+  z-index: 2;
+}
+
+.banner__heading,
+.slideshow__heading {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(52px, 8vw, 110px) !important;
+  line-height: 0.9 !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.01em !important;
+  color: var(--fpfo-white) !important;
+}
+
+.banner__text,
+.slideshow__text {
+  font-family: 'Barlow', sans-serif !important;
+  font-weight: 300 !important;
+  font-size: 16px !important;
+  color: var(--fpfo-silver) !important;
+  letter-spacing: 0.05em !important;
+}
+
+/* ── BUTTONS ── */
+.button,
+.btn,
+button[type="submit"],
+.shopify-payment-button__button,
+.product-form__submit,
+.cart__checkout-button {
+  background: var(--fpfo-blue) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  padding: 16px 32px !important;
+  transition: background 0.2s !important;
+}
+
+.button:hover,
+.btn:hover,
+button[type="submit"]:hover,
+.product-form__submit:hover {
+  background: #006fa8 !important;
+}
+
+.button--secondary,
+.btn--secondary {
+  background: transparent !important;
+  border: 1px solid var(--fpfo-border) !important;
+  color: var(--fpfo-white) !important;
+}
+
+.button--secondary:hover {
+  background: var(--fpfo-blue) !important;
+  border-color: var(--fpfo-blue) !important;
+}
+
+/* ── PRODUCT CARDS ── */
+.card,
+.card-wrapper,
+.product-card {
+  background: var(--fpfo-panel2) !important;
+  border: 1px solid var(--fpfo-border) !important;
+  border-radius: 0 !important;
+  transition: border-color 0.3s, transform 0.3s !important;
+  overflow: hidden;
+}
+
+.card:hover,
+.card-wrapper:hover,
+.product-card:hover {
+  border-color: rgba(0,133,202,0.5) !important;
+  transform: translateY(-4px) !important;
+}
+
+.card__heading,
+.card-information__text,
+.card__heading a {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 20px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  color: var(--fpfo-white) !important;
+}
+
+.price,
+.price__regular,
+.price-item,
+.price__sale {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 18px !important;
+  color: var(--fpfo-blue) !important;
+  letter-spacing: 0.02em !important;
+}
+
+.card__media {
+  overflow: hidden;
+}
+
+.card__media img {
+  transition: transform 0.5s ease !important;
+}
+
+.card:hover .card__media img {
+  transform: scale(1.04) !important;
+}
+
+/* ── COLLECTION / PRODUCT GRID ── */
+.collection,
+.product-grid,
+.grid {
+  background: var(--fpfo-black) !important;
+}
+
+.collection__title,
+.section-header__title,
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  color: var(--fpfo-white) !important;
+}
+
+/* ── PRODUCT PAGE ── */
+.product__title {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 900 !important;
+  font-size: clamp(36px, 5vw, 60px) !important;
+  text-transform: uppercase !important;
+  letter-spacing: -0.01em !important;
+  line-height: 0.95 !important;
+  color: var(--fpfo-white) !important;
+}
+
+.product__description,
+.product__text,
+.rte {
+  font-family: 'Barlow', sans-serif !important;
+  font-weight: 300 !important;
+  font-size: 15px !important;
+  line-height: 1.7 !important;
+  color: #D0D0D0 !important;
+}
+
+.product__media-wrapper,
+.product-media-container {
+  background: var(--fpfo-panel) !important;
+  border: 1px solid var(--fpfo-border) !important;
+}
+
+/* Variant selectors */
+.variant-selects select,
+.variant-radios fieldset,
+.select__select {
+  background: var(--fpfo-panel) !important;
+  border: 1px solid var(--fpfo-border) !important;
+  color: var(--fpfo-white) !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 11px !important;
+  letter-spacing: 0.15em !important;
+  border-radius: 0 !important;
+}
+
+/* ── FOOTER ── */
+.footer,
+footer {
+  background: var(--fpfo-panel) !important;
+  border-top: 1px solid var(--fpfo-border) !important;
+  color: var(--fpfo-silver) !important;
+}
+
+.footer a,
+.footer__menu-item,
+.footer-block__list-item a {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.2em !important;
+  text-transform: uppercase !important;
+  color: var(--fpfo-silver) !important;
+  transition: color 0.2s !important;
+}
+
+.footer a:hover {
+  color: var(--fpfo-white) !important;
+}
+
+.footer__copyright,
+.copyright {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  color: rgba(165,172,175,0.4) !important;
+  letter-spacing: 0.15em !important;
+}
+
+/* ── CART ── */
+.cart-drawer,
+.cart {
+  background: var(--fpfo-panel) !important;
+  border-left: 1px solid var(--fpfo-border) !important;
+}
+
+.cart-drawer__header,
+.cart__header {
+  border-bottom: 1px solid var(--fpfo-border) !important;
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 28px !important;
+  text-transform: uppercase !important;
+  color: var(--fpfo-white) !important;
+}
+
+.cart-item__name {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: var(--fpfo-white) !important;
+}
+
+.totals__total-value {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 800 !important;
+  color: var(--fpfo-blue) !important;
+}
+
+/* ── FORMS / INPUTS ── */
+input,
+textarea,
+select {
+  background: var(--fpfo-panel) !important;
+  border: 1px solid var(--fpfo-border) !important;
+  color: var(--fpfo-white) !important;
+  border-radius: 0 !important;
+  font-family: 'Barlow', sans-serif !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--fpfo-blue) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ── SECTION LABELS (custom utility) ── */
+.fpfo-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--fpfo-blue);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.fpfo-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--fpfo-border);
+}
+
+/* ── ANNOUNCEMENT BAR ── */
+.announcement-bar,
+.announcement-bar__message {
+  background: var(--fpfo-blue) !important;
+  color: #fff !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.25em !important;
+  text-transform: uppercase !important;
+}
+
+/* ── BREADCRUMBS ── */
+.breadcrumbs,
+.breadcrumb {
+  font-family: 'DM Mono', monospace !important;
+  font-size: 10px !important;
+  letter-spacing: 0.2em !important;
+  color: var(--fpfo-silver) !important;
+  text-transform: uppercase !important;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--fpfo-black); }
+::-webkit-scrollbar-thumb { background: var(--fpfo-blue-dim); }
+::-webkit-scrollbar-thumb:hover { background: var(--fpfo-blue); }
+
+/* ── SELECTION ── */
+::selection {
+  background: var(--fpfo-blue);
+  color: #fff;
+}

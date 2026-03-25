@@ -1,0 +1,182 @@
+# FPFO Shopify Implementation Guide
+# Read this first — takes about 30–45 minutes total
+
+=====================================================
+OVERVIEW: 4 FILES, WHERE EACH ONE GOES
+=====================================================
+
+File 01 — 01_theme_css.css
+→ Global styles (fonts, colors, buttons, cards, nav, footer)
+→ This one file transforms the entire look of your store
+
+File 02 — 02_homepage_sections.liquid
+→ New homepage hero, products, about, episodes, social
+→ Replaces your current homepage sections
+
+File 03 — 03_product_page.liquid
+→ Redesigned product page layout
+→ Replaces your current product template
+
+File 04 — 04_media_kit_page.html
+→ Standalone media kit page
+→ Added as a new Shopify page
+
+
+=====================================================
+STEP 1 — BACKUP YOUR THEME (Do this first!)
+=====================================================
+Shopify Admin → Online Store → Themes
+→ Click the three dots (⋯) next to your current theme
+→ "Duplicate" — this creates a safe backup
+→ Now work on the original (or the duplicate — your choice)
+
+
+=====================================================
+STEP 2 — ADD GLOBAL CSS (File 01)
+ESTIMATED TIME: 5 minutes
+=====================================================
+
+OPTION A — Easiest (Theme Customizer):
+1. Shopify Admin → Online Store → Themes → Customize
+2. Click the bottom-left settings icon (⚙)
+3. Scroll down to find "Custom CSS"
+4. Paste the ENTIRE contents of 01_theme_css.css
+5. Save
+
+OPTION B — Theme Code Editor:
+1. Shopify Admin → Online Store → Themes → Edit Code
+2. In the left sidebar under "Assets", find "theme.css" 
+   (or "base.css" or "application.css" — whichever exists)
+3. Scroll to the VERY BOTTOM of that file
+4. Paste the ENTIRE contents of 01_theme_css.css
+5. Save
+
+
+=====================================================
+STEP 3 — REBUILD THE HOMEPAGE (File 02)
+ESTIMATED TIME: 15–20 minutes
+=====================================================
+
+1. Shopify Admin → Online Store → Themes → Customize
+2. Make sure you're on the Homepage template
+3. You'll see your current sections in the left panel
+
+FOR EACH EXISTING SECTION (Hero, Featured Products, etc.):
+  a. Click on the section
+  b. Look for a "Remove section" or trash icon
+  c. Remove it
+
+THEN ADD NEW SECTIONS:
+  a. Click "+ Add section" at the bottom of the sections list
+  b. Choose "Custom Liquid"
+  c. In the code box, paste the relevant section from 
+     02_homepage_sections.liquid
+
+     - Section 1 (Hero) → first big block
+     - Section 2 (Products) → second block
+     - Section 3 (About) → third block  
+     - Section 4 (Episodes) → fourth block (includes JavaScript)
+     - Section 5 (Social/Connect) → fifth block
+
+  d. Each section is clearly labeled with a comment at the top
+  e. Save after each one
+
+NOTE: The Liquid code ({{ product.title }}, {% for %}, etc.)
+will only render properly on your live store — not in preview.
+
+
+=====================================================
+STEP 4 — UPDATE PRODUCT PAGES (File 03)
+ESTIMATED TIME: 10 minutes
+=====================================================
+
+METHOD 1 — Custom Liquid (Easiest):
+1. Themes → Customize → navigate to any product page
+2. Remove existing sections
+3. Add "Custom Liquid" section
+4. Paste the FULL contents of 03_product_page.liquid
+5. Save
+
+METHOD 2 — Theme Code (More complete):
+1. Themes → Edit Code
+2. Under "Templates", look for:
+   - "product.json" → click it, it shows section names
+   - Find the main product section file it references
+3. Replace that section's content with 03_product_page.liquid
+4. Save
+
+
+=====================================================
+STEP 5 — CREATE THE MEDIA KIT PAGE (File 04)
+ESTIMATED TIME: 5 minutes
+=====================================================
+
+1. Shopify Admin → Online Store → Pages
+2. Click "Add page"
+3. Title: "Media Kit"
+4. In the content editor, find the "<>" icon (Show HTML / Source)
+5. Paste the ENTIRE contents of 04_media_kit_page.html
+6. Click "Save"
+
+ADD TO NAVIGATION:
+1. Online Store → Navigation
+2. Click your main menu (usually "Main menu")
+3. "Add menu item"
+4. Name: "Media Kit"
+5. Link: type "pages/" and select "Media Kit" from the dropdown
+6. Save menu
+
+
+=====================================================
+STEP 6 — ADD GOOGLE FONTS (Important!)
+=====================================================
+
+The design uses Barlow Condensed, Barlow, and DM Mono.
+The CSS already imports them but Shopify may block it.
+If fonts look wrong:
+
+1. Themes → Edit Code
+2. Open "layout/theme.liquid"
+3. Find the <head> tag
+4. Paste this BEFORE </head>:
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;700;800;900&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+5. Save
+
+
+=====================================================
+TROUBLESHOOTING
+=====================================================
+
+Q: My nav still looks white/light
+A: The CSS uses !important overrides but some themes
+   resist. In that case, go to:
+   Themes → Customize → Header → change Background 
+   color to #080A0C manually
+
+Q: Product cards still have rounded corners
+A: Some themes use inline styles. Add this to your CSS:
+   * { border-radius: 0 !important; }
+
+Q: The episodes section shows nothing
+A: The YouTube RSS fetch requires a live domain.
+   It won't work in Shopify preview — test on your 
+   live storefront at forpanthersfansonly.com
+
+Q: Liquid code showing as text (e.g., "{{ product.title }}")
+A: You're in preview mode or pasted into the wrong field.
+   Make sure you use Custom Liquid sections, not 
+   Rich Text sections.
+
+Q: Fonts still look like Arial
+A: Add the Google Fonts <link> tag to theme.liquid (Step 6)
+
+=====================================================
+NEED HELP?
+=====================================================
+These files were built specifically for forpanthersfansonly.com
+If you get stuck on any step, screenshot the issue and
+bring it back — easy to troubleshoot from there.
